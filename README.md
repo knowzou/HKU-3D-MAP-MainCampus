@@ -6,13 +6,17 @@ An editable 3D reconstruction of The University of Hong Kong’s Main Campus, pr
 
 ## Visual Preview
 
-### Main Campus
+### Main Campus Panorama
 
-![Rendered view of the HKU Main Campus model](previews/main-campus.jpg)
+Aerial overview showing the campus layout, terrain, building clusters, and connecting routes.
 
-### University Street and escalators
+![Aerial panorama of the HKU Main Campus 3D model](previews/campus-panorama.jpg)
 
-![Rendered view looking up the University Street escalators](previews/university-street.jpg)
+### Building and Route Details
+
+The 3×3 gallery highlights the Centennial Campus context, Main Building, Main Library, University Street, Haking Wong Building, Simon K. Y. Lee Hall, Run Run Shaw Building, and the University Street escalators and promenade.
+
+![Nine detailed views of HKU Main Campus buildings and University Street](previews/campus-details-3x3.jpg)
 
 ## Included Assets
 
