@@ -1,0 +1,18 @@
+MIT License
+
+Copyright (c) 2026 HKU 3D Map contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the original scripts and documentation explicitly identified as project
+code, to deal in the code without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the code, and to permit persons to whom the code is
+furnished to do so, subject to inclusion of this notice.
+
+THE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+This license applies only to original code and documentation in this
+repository that is identified as project code. It does not license 3D models,
+map datasets, photographs, trademarks, or third-party materials.

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HKU Main Campus 3D Viewer</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.45 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; background: #101719; color: #f3f6f4; }
+    #view { position: fixed; inset: 0; }
+    .panel { position: fixed; z-index: 2; top: 16px; left: 16px; width: min(360px, calc(100vw - 32px)); padding: 16px; border: 1px solid #ffffff22; border-radius: 12px; background: #101719e8; box-shadow: 0 12px 40px #0005; }
+    h1 { margin: 0 0 10px; font-size: 17px; }
+    p { margin: 8px 0; color: #bfcbc7; font-size: 13px; }
+    select, button { min-height: 38px; border: 1px solid #ffffff30; border-radius: 7px; background: #202a2d; color: #fff; padding: 7px 10px; font: inherit; }
+    select { width: 100%; }
+    .row { display: flex; gap: 8px; margin-top: 9px; }
+    button { cursor: pointer; }
+    button:hover { background: #304044; }
+    #status { min-height: 20px; color: #a8d9ca; }
+    .hint { position: fixed; right: 16px; bottom: 14px; padding: 8px 11px; border-radius: 8px; background: #101719c9; color: #d5dedb; font-size: 12px; }
+    a { color: #a8d9ca; }
+  </style>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div id="view"></div>
+  <section class="panel">
+    <h1>HKU Main Campus · 3D Viewer</h1>
+    <select id="model" aria-label="Choose model">
+      <option value="campus-overview.glb">Campus overview (lightweight)</option>
+      <option value="hku-main-campus.glb">HKU main campus (high detail)</option>
+      <option value="university-street.glb">University Street</option>
+    </select>
+    <div class="row"><button id="load">Load model</button><button id="home">Frame model</button></div>
+    <p id="status">Choose a model and load it. High-detail models are large and need substantial memory.</p>
+    <p>Drag to orbit · wheel to zoom · right-drag to pan</p>
+    <p><a href="../LICENSE-MODEL.md">Model license and source notes</a></p>
+  </section>
+  <div class="hint">Models load from <code>../models/glb/</code></div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const host = document.querySelector('#view');
+    const status = document.querySelector('#status');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x101719);
+    const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.01, 1e9);
+    camera.position.set(80, 60, 80);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    host.appendChild(renderer.domElement);
+    scene.add(new THREE.HemisphereLight(0xe5f1ff, 0x515348, 2.0));
+    const key = new THREE.DirectionalLight(0xffffff, 2.2);
+    key.position.set(80, 120, 50);
+    scene.add(key);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    let modelRoot = null;
+
+    function frameModel(object) {
+      const box = new THREE.Box3().setFromObject(object);
+      if (box.isEmpty()) return;
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const span = Math.max(size.x, size.y, size.z, 1);
+      camera.near = Math.max(span / 100000, 0.001);
+      camera.far = span * 100;
+      camera.updateProjectionMatrix();
+      camera.position.copy(center).add(new THREE.Vector3(span * 0.8, span * 0.65, span * 0.8));
+      controls.target.copy(center);
+      controls.update();
+    }
+
+    async function loadModel() {
+      const filename = document.querySelector('#model').value;
+      document.querySelector('#load').disabled = true;
+      status.textContent = 'Loading…';
+      if (modelRoot) {
+        scene.remove(modelRoot);
+        modelRoot.traverse(obj => {
+          if (!obj.isMesh) return;
+          obj.geometry?.dispose();
+          for (const material of (Array.isArray(obj.material) ? obj.material : [obj.material])) {
+            for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
+            material.dispose();
+          }
+        });
+        modelRoot = null;
+      }
+      const manager = new THREE.LoadingManager();
+      manager.onProgress = (_url, loaded, total) => { status.textContent = `Loading ${Math.round(loaded / total * 100)}%…`; };
+      try {
+        const gltf = await new GLTFLoader(manager).loadAsync(`../models/glb/${filename}`);
+        modelRoot = gltf.scene;
+        scene.add(modelRoot);
+        frameModel(modelRoot);
+        status.textContent = `${filename} loaded.`;
+      } catch (error) {
+        console.error(error);
+        status.textContent = `Could not load model: ${error.message}. Check that Git LFS downloaded the GLB and serve this folder over HTTP.`;
+      } finally {
+        document.querySelector('#load').disabled = false;
+      }
+    }
+
+    document.querySelector('#load').addEventListener('click', loadModel);
+    document.querySelector('#home').addEventListener('click', () => modelRoot && frameModel(modelRoot));
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+    renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  </script>
+</body>
+</html>

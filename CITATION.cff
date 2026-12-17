@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use these models, please cite this project and retain the source notices."
+title: "HKU 3D Map — Main Campus"
+authors:
+  - name: "HKU 3D Map contributors"
+version: "1.0.0"
+date-released: 2026-12-16
+repository-code: "https://github.com/knowzou/HKU-3D-MAP-MainCampus"
