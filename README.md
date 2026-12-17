@@ -3,6 +3,7 @@
   <p><strong>An editable 3D reconstruction of The University of Hong Kong’s Main Campus</strong></p>
   <p>Blender source scenes · GLB models · Open for community refinement</p>
   <p><strong>Created by <a href="https://github.com/knowzou">Difan Zou</a></strong></p>
+  <p><strong>Project blog:</strong> <a href="https://difanzou.github.io/blog/HKU-main-campus-3D/">HKU Main Campus in 3D</a> · Bilingual project story, gallery, and selected films</p>
   <p>
     <a href="https://www.blender.org/"><img alt="Blender 5.3+" src="https://img.shields.io/badge/Blender-5.3%2B-EA7600?logo=blender&logoColor=white"></a>
     <img alt="3D assets" src="https://img.shields.io/badge/Assets-BLEND%20%2B%20GLB-245B4A">
