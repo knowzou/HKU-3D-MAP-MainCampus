@@ -1,36 +1,43 @@
-# HKU 3D Map — Main Campus
+<div align="center">
+  <h1>HKU 3D Map · Main Campus</h1>
+  <p><strong>An editable 3D reconstruction of The University of Hong Kong’s Main Campus</strong></p>
+  <p>Blender source scenes · GLB models · Open for community refinement</p>
+  <p><strong>Author:</strong> Difan Zou</p>
+</div>
 
-An editable 3D reconstruction of The University of Hong Kong’s Main Campus, prepared for Blender, web visualization, and community-led refinement. The repository contains a lightweight campus overview, a detailed campus scene, and a separate University Street scene. Reference photographs, finished videos, review renders, and the large offline HTML export are not distributed here.
+<p align="center">
+  <a href="#visual-tour">Visual tour</a> ·
+  <a href="#get-started">Get started</a> ·
+  <a href="#scenes-and-models">Scenes and models</a> ·
+  <a href="#refine-with-gpt-63">Refine with GPT-6.3</a> ·
+  <a href="#licensing-and-attribution">Licensing</a>
+</p>
 
-**Author:** Difan Zou
+## Visual Tour
 
-## Visual Preview
+### Main campus panorama
 
-### Main Campus Panorama
+Aerial view of the campus layout, terrain, building clusters, and connecting routes.
 
-Aerial overview showing the campus layout, terrain, building clusters, and connecting routes.
+![Aerial panorama of the HKU Main Campus 3D reconstruction](previews/campus-panorama.jpg)
 
-![Aerial panorama of the HKU Main Campus 3D model](previews/campus-panorama.jpg)
+### Buildings and routes
 
-### Building and Route Details
+A closer look at the Centennial Campus context, Main Building, Main Library, University Street, Haking Wong Building, Simon K. Y. Lee Hall, Run Run Shaw Building, and the University Street escalators and promenade.
 
-The 3×3 gallery highlights the Centennial Campus context, Main Building, Main Library, University Street, Haking Wong Building, Simon K. Y. Lee Hall, Run Run Shaw Building, and the University Street escalators and promenade.
+![Nine detail views of HKU Main Campus buildings and University Street](previews/campus-details-3x3.jpg)
 
-![Nine detailed views of HKU Main Campus buildings and University Street](previews/campus-details-3x3.jpg)
+## Project at a Glance
 
-## Included Assets
+| Editable scenes | Web and exchange models | Git LFS download | Author |
+|---:|---:|---:|---|
+| 3 Blender scenes | 3 GLB models | 1,170.5 MiB total | Difan Zou |
 
-| Asset | Blender scene | GLB model | Intended use |
-|---|---|---|---|
-| Campus overview | `blender/scenes/campus-overview.blend` | `models/glb/campus-overview.glb` | Lightweight campus context and quick experiments |
-| Main campus | `blender/scenes/hku-main-campus.blend` | `models/glb/hku-main-campus.glb` | Detailed campus scene with an animated camera |
-| University Street | `blender/scenes/university-street.blend` | `models/glb/university-street.glb` | Upper and lower levels, escalators, and camera animation |
+The project is an editable starting point for campus visualization and community-led refinement. It is not a survey-grade model. Reference photographs, finished videos, review renders, and the large offline HTML export are not included.
 
-The Blender scenes are the editable source assets. GLB files are provided for exchange and web viewing; some Blender-specific materials, modifiers, and animation behavior may not transfer exactly. Model coordinates and building identifiers are documented under `metadata/`.
+## Get Started
 
-## Download and Open
-
-The large `.blend` and `.glb` files are tracked with **Git LFS**. Install Git and Git LFS, then clone the repository:
+The `.blend` and `.glb` files are stored with **Git LFS**. A full checkout downloads about **1.14 GiB** of model assets.
 
 ```sh
 git lfs install
@@ -39,37 +46,44 @@ cd HKU-3D-MAP-MainCampus
 git lfs pull
 ```
 
-Open a `.blend` file in Blender 5.3 or later. Image textures used by the delivered Blender scenes are packed into the project files.
+Open a `.blend` file in **Blender 5.3 or later**. Textures used by the delivered Blender scenes are packed into the project files.
 
-### Model download size
+## Scenes and Models
 
-The current release contains six model files managed by Git LFS, with a combined file size of **1,170.5 MiB (approximately 1.14 GiB / 1.17 GB)**. This is the aggregate size of all three Blender scenes and all three GLB models; it excludes documentation and preview images. The earlier 818 MiB estimate described the asset set before the standalone University Street GLB was exported. Actual transfer and local storage depend on which assets are fetched and the local Git LFS settings.
+| Scene | Blender source | GLB export | Best for |
+|---|---|---|---|
+| Campus overview | [`campus-overview.blend`](blender/scenes/campus-overview.blend) | [`campus-overview.glb`](models/glb/campus-overview.glb) | Lightweight campus context and quick experiments |
+| Main campus | [`hku-main-campus.blend`](blender/scenes/hku-main-campus.blend) | [`hku-main-campus.glb`](models/glb/hku-main-campus.glb) | Detailed campus scene and animated aerial camera |
+| University Street | [`university-street.blend`](blender/scenes/university-street.blend) | [`university-street.glb`](models/glb/university-street.glb) | Upper and lower levels, escalators, and camera animation |
 
-## Render a Video with Blender
+Blender scenes are the editable source assets. GLB exports are intended for exchange and web viewing; Blender-specific materials, modifiers, and animation behavior may not transfer exactly. Building IDs and coordinate information are documented in [`metadata/`](metadata/).
 
-Open a scene and review its resolution, frame rate, frame range, and output location in **Output Properties**. Choose **Render → Render Animation** to render the animation. You can also render from a terminal:
+## Open the Web Viewer
 
-```sh
-blender -b blender/scenes/hku-main-campus.blend -a
-```
-
-The scene’s output settings determine the render configuration. Use FFmpeg separately if you want to encode rendered frames as MP4. Results can vary with Blender version, render engine, hardware, and settings. The project provides editable scenes and camera animation; it does not guarantee a byte-for-byte or pixel-identical recreation of previously rendered videos.
-
-## Create a Web Viewer
-
-The repository includes a starter Three.js viewer at `viewer/index.html`. From the repository root, start a local web server:
+A starter Three.js viewer is included at [`viewer/index.html`](viewer/index.html). After downloading the GLB files, start a local server from the repository root:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/viewer/> in a browser. The starter viewer loads the GLB files as separate assets and uses Three.js from a CDN, so an internet connection is required. For an offline viewer, vendor the required web dependencies and preserve their license notices. Blender creates and exports the GLB; HTML visualization is implemented by web code that loads the GLB.
+Open <http://localhost:8000/viewer/> in a browser. The viewer loads GLB files as separate assets and fetches Three.js from a CDN, so an internet connection is required. Blender creates and exports the model; the web viewer is implemented separately and loads the GLB.
 
-## Continue the Project with GPT-6.3
+## Render a Camera Animation
 
-For AI-assisted modeling, video rendering, or viewer development, use **GPT-6.3 with local file access and terminal/Blender access**. Give it this repository as its working directory and ask it to inspect the project documentation and asset structure before editing. A GPT model without access to your local files and applications cannot open or modify the Blender scenes directly.
+Open a scene in Blender and check **Output Properties** for the resolution, frame rate, frame range, and output location. Select **Render → Render Animation**, or render from a terminal:
 
-The prompt below is a starting point. Replace the requested area or output with your goal, and provide any additional reference images you are entitled to use.
+```sh
+blender -b blender/scenes/hku-main-campus.blend -a
+```
+
+The scene’s output settings determine the render configuration. Use FFmpeg separately to encode rendered frames as MP4. Results can vary with Blender version, render engine, hardware, and settings; the project does not promise a byte-for-byte or pixel-identical recreation of previously rendered videos.
+
+## Refine with GPT-6.3
+
+For AI-assisted modeling, rendering, or viewer work, use **GPT-6.3 with access to the local repository, terminal, and Blender**. Ask it to inspect the actual files and project notes before editing. A model without local file and application access cannot open or modify the Blender scenes directly.
+
+<details>
+<summary><strong>Copy the project prompt</strong></summary>
 
 ```text
 You are working locally in the repository “HKU 3D Map — Main Campus”. You have access to the repository files, terminal, and Blender. Use GPT-6.3-level reasoning and inspect the actual files before making changes.
@@ -90,24 +104,27 @@ Then:
 6. At the end, report the files created, commands and software versions used, render settings, checks performed, remaining limitations, and any source or license questions. Preserve the CSDI and third-party attribution requirements in NOTICE.md.
 ```
 
-## Repository Structure
+</details>
 
-- `blender/scenes/` — editable Blender scenes.
-- `blender/scripts/` — helper scripts, including a University Street GLB export script.
-- `models/glb/` — GLB exchange and web-viewing models.
-- `metadata/` — building IDs, anchors, coordinates, and model provenance.
-- `references/sources.csv` — source and rights metadata for research photographs; the image files themselves are not included.
-- `previews/` — rendered screenshots for this README.
-- `releases/SHA256SUMS.txt` — SHA-256 checksums for the six model files.
-- `LICENSE-CODE.txt`, `LICENSE-MODEL.md`, `NOTICE.md`, and `ASSET-LICENSES.csv` — code, model, and upstream source notices.
-- `CONTRIBUTING.md` — guidance for proposed improvements.
+## Project Layout
+
+```text
+blender/scenes/       Editable Blender scenes
+blender/scripts/      Export and helper scripts
+models/glb/           GLB exchange and web-viewing models
+metadata/             Building IDs, anchors, coordinates, and provenance
+references/            Source and rights metadata; original photos are not included
+previews/              README preview images
+viewer/                Starter Three.js viewer
+releases/              SHA-256 checksums for the six model files
+```
 
 ## Licensing and Attribution
 
-The scenes combine original project geometry with Hong Kong Government spatial data and third-party materials. Before reusing or redistributing any asset, read `LICENSE-MODEL.md`, `NOTICE.md`, and `ASSET-LICENSES.csv`. Preserve the [CSDI source attribution and terms](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) when redistributing models that include CSDI data. The project’s license does not relicense underlying government data or third-party materials. Photograph metadata is provided for provenance only and grants no rights to the photographs.
+The scenes combine original project geometry with Hong Kong Government spatial data and third-party materials. Before reusing or redistributing assets, read [`LICENSE-MODEL.md`](LICENSE-MODEL.md), [`NOTICE.md`](NOTICE.md), and [`ASSET-LICENSES.csv`](ASSET-LICENSES.csv). Preserve the [CSDI source attribution and terms](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) when redistributing models that include CSDI data. This project’s license does not relicense underlying government data or third-party materials. Photograph metadata records provenance only; it does not grant rights to the photographs.
 
-This is an independent community project. It is not affiliated with or endorsed by The University of Hong Kong or the Government of the Hong Kong Special Administrative Region, and it is not a surveying product. See `metadata/provenance/final-model-notes.md` for model scope and known limitations.
+This is an independent community project. It is not affiliated with or endorsed by The University of Hong Kong or the Government of the Hong Kong Special Administrative Region, and it is not a surveying product. See [`final-model-notes.md`](metadata/provenance/final-model-notes.md) for model scope and known limitations.
 
 ## Contributing
 
-Improvements to geometry, labels, coordinates, materials, and documentation are welcome. Follow `CONTRIBUTING.md`; include the affected area, supporting sources, and applicable rights information with each contribution.
+Improvements to geometry, labels, coordinates, materials, and documentation are welcome. Follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and include the affected area, supporting sources, and applicable rights information with each contribution.
