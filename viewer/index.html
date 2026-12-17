@@ -18,7 +18,9 @@
     button { cursor: pointer; }
     button:hover { background: #304044; }
     #status { min-height: 20px; color: #a8d9ca; }
-    .hint { position: fixed; right: 16px; bottom: 14px; padding: 8px 11px; border-radius: 8px; background: #101719c9; color: #d5dedb; font-size: 12px; }
+    .hint { position: fixed; right: 16px; bottom: 14px; max-width: min(520px, calc(100vw - 32px)); padding: 8px 11px; border-radius: 8px; background: #101719c9; color: #d5dedb; font-size: 12px; }
+    .error { color: #ffb4a8; }
+    code { color: #dcebe5; }
     a { color: #a8d9ca; }
   </style>
   <script type="importmap">
@@ -35,11 +37,11 @@
       <option value="university-street.glb">University Street</option>
     </select>
     <div class="row"><button id="load">Load model</button><button id="home">Frame model</button></div>
-    <p id="status">Choose a model and load it. High-detail models are large and need substantial memory.</p>
+    <p id="status">Preparing the lightweight campus overview…</p>
     <p>Drag to orbit · wheel to zoom · right-drag to pan</p>
     <p><a href="../LICENSE-MODEL.md">Model license and source notes</a></p>
   </section>
-  <div class="hint">Models load from <code>../models/glb/</code></div>
+  <div class="hint">Use a local HTTP server. Do not open this file with <code>file://</code> or GitHub’s source preview. Models load from <code>../models/glb/</code>.</div>
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -47,6 +49,8 @@
 
     const host = document.querySelector('#view');
     const status = document.querySelector('#status');
+    const loadButton = document.querySelector('#load');
+    const modelSelect = document.querySelector('#model');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x101719);
     const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.01, 1e9);
@@ -64,9 +68,14 @@
     controls.enableDamping = true;
     let modelRoot = null;
 
+    function setStatus(message, isError = false) {
+      status.textContent = message;
+      status.classList.toggle('error', isError);
+    }
+
     function frameModel(object) {
       const box = new THREE.Box3().setFromObject(object);
-      if (box.isEmpty()) return;
+      if (box.isEmpty()) throw new Error('The loaded scene contains no visible geometry.');
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
       const span = Math.max(size.x, size.y, size.z, 1);
@@ -78,46 +87,71 @@
       controls.update();
     }
 
+    function disposeModel(root) {
+      if (!root) return;
+      scene.remove(root);
+      root.traverse(obj => {
+        if (!obj.isMesh) return;
+        obj.geometry?.dispose();
+        for (const material of (Array.isArray(obj.material) ? obj.material : [obj.material])) {
+          for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
+          material.dispose();
+        }
+      });
+    }
+
+    async function checkAsset(url) {
+      const response = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+      if (!response.ok) throw new Error(`HTTP ${response.status} while requesting ${url}`);
+      const type = response.headers.get('content-type') || '';
+      if (type.includes('text/html')) throw new Error(`The model URL returned HTML instead of a GLB: ${url}`);
+    }
+
     async function loadModel() {
-      const filename = document.querySelector('#model').value;
-      document.querySelector('#load').disabled = true;
-      status.textContent = 'Loading…';
-      if (modelRoot) {
-        scene.remove(modelRoot);
-        modelRoot.traverse(obj => {
-          if (!obj.isMesh) return;
-          obj.geometry?.dispose();
-          for (const material of (Array.isArray(obj.material) ? obj.material : [obj.material])) {
-            for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
-            material.dispose();
-          }
-        });
-        modelRoot = null;
-      }
-      const manager = new THREE.LoadingManager();
-      manager.onProgress = (_url, loaded, total) => { status.textContent = `Loading ${Math.round(loaded / total * 100)}%…`; };
+      const filename = modelSelect.value;
+      const url = new URL(`../models/glb/${filename}`, location.href).href;
+      loadButton.disabled = true;
+      modelSelect.disabled = true;
+      setStatus(`Checking ${filename}…`);
+      disposeModel(modelRoot);
+      modelRoot = null;
       try {
-        const gltf = await new GLTFLoader(manager).loadAsync(`../models/glb/${filename}`);
+        if (location.protocol === 'file:') {
+          throw new Error('This viewer must be served over HTTP. Run “python3 -m http.server 8000” from the repository root, then open /viewer/.');
+        }
+        await checkAsset(url);
+        const manager = new THREE.LoadingManager();
+        manager.onProgress = (_url, loaded, total) => {
+          setStatus(`Loading ${filename} · ${total ? Math.round(loaded / total * 100) : 0}%…`);
+        };
+        const gltf = await new GLTFLoader(manager).loadAsync(url);
         modelRoot = gltf.scene;
         scene.add(modelRoot);
         frameModel(modelRoot);
-        status.textContent = `${filename} loaded.`;
+        setStatus(`${filename} loaded. Drag to orbit · wheel to zoom · right-drag to pan.`);
       } catch (error) {
         console.error(error);
-        status.textContent = `Could not load model: ${error.message}. Check that Git LFS downloaded the GLB and serve this folder over HTTP.`;
+        setStatus(`Could not load ${filename}: ${error.message}`, true);
       } finally {
-        document.querySelector('#load').disabled = false;
+        loadButton.disabled = false;
+        modelSelect.disabled = false;
       }
     }
 
-    document.querySelector('#load').addEventListener('click', loadModel);
-    document.querySelector('#home').addEventListener('click', () => modelRoot && frameModel(modelRoot));
+    loadButton.addEventListener('click', loadModel);
+    document.querySelector('#home').addEventListener('click', () => {
+      if (!modelRoot) return setStatus('Load a model first.', true);
+      try { frameModel(modelRoot); } catch (error) { setStatus(error.message, true); }
+    });
     addEventListener('resize', () => {
       camera.aspect = innerWidth / innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(innerWidth, innerHeight);
     });
     renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+
+    // Load a small, visible asset immediately so a successful viewer launch is obvious.
+    loadModel();
   </script>
 </body>
 </html>

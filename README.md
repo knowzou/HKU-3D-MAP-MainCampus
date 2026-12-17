@@ -60,13 +60,13 @@ Blender scenes are the editable source assets. GLB exports are intended for exch
 
 ## Open the Web Viewer
 
-A starter Three.js viewer is included at [`viewer/index.html`](viewer/index.html). After downloading the GLB files, start a local server from the repository root:
+A starter Three.js viewer is included at [`viewer/index.html`](viewer/index.html). After downloading the GLB files, start a local server from the repository root. The viewer opens with the lightweight campus overview already loaded; select another scene to switch models:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000/viewer/> in a browser. The viewer loads GLB files as separate assets and fetches Three.js from a CDN, so an internet connection is required. Blender creates and exports the model; the web viewer is implemented separately and loads the GLB.
+Open <http://localhost:8000/viewer/> in a browser. Do not open the HTML file directly with `file://` or use GitHub’s source preview; the page must be served over HTTP. The viewer loads GLB files as separate assets and fetches Three.js from a CDN, so an internet connection is required. Blender creates and exports the model; the web viewer is implemented separately and loads the GLB.
 
 ## Render a Camera Animation
 
