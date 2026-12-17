@@ -1,71 +1,109 @@
 # HKU 3D Map — Main Campus
 
-香港大学本部的可编辑 3D 资产，供 Blender 创作、网页展示及社区继续补建。模型覆盖校园总览、主校园航拍场景和大学街；不包含原始参考照片、宣传视频、旧版审片工程或离线打包 HTML。
+An editable 3D reconstruction of The University of Hong Kong’s Main Campus, prepared for Blender, web visualization, and community-led refinement. The repository contains a lightweight campus overview, a detailed campus scene, and a separate University Street scene. Reference photographs, finished videos, review renders, and the large offline HTML export are not distributed here.
 
-## 快速开始
+**Author:** Difan Zou
 
-1. 安装 Blender 5.3 或更高版本。模型贴图已经打包在 `.blend` 中。
-2. 下载本仓库并确认 Git LFS 资产已取回：
+## Visual Preview
 
-   ```sh
-   git lfs install
-   git clone https://github.com/knowzou/HKU-3D-MAP-MainCampus.git
-   cd HKU-3D-MAP-MainCampus
-   git lfs pull
-   ```
+### Main Campus
 
-3. 在 Blender 中打开 `blender/scenes/` 下的场景：
+![Rendered view of the HKU Main Campus model](previews/main-campus.jpg)
 
-   - `campus-overview.blend`：轻量总览底模，适合快速定位和脚本试验。
-   - `hku-main-campus.blend`：高细节校园主场景，含相机动画。
-   - `university-street.blend`：大学街上下层场景，含扶梯和相机动画。
+### University Street and escalators
 
-   `.glb` 可在 Blender、网页或其他支持 glTF 的软件中导入。模型坐标和楼宇编号见 `metadata/`。
+![Rendered view looking up the University Street escalators](previews/university-street.jpg)
 
-## 用 Blender 输出视频
+## Included Assets
 
-打开场景后，在 **Output Properties** 检查分辨率、帧率和输出目录，再用 **Render → Render Animation** 输出。也可以在终端运行：
+| Asset | Blender scene | GLB model | Intended use |
+|---|---|---|---|
+| Campus overview | `blender/scenes/campus-overview.blend` | `models/glb/campus-overview.glb` | Lightweight campus context and quick experiments |
+| Main campus | `blender/scenes/hku-main-campus.blend` | `models/glb/hku-main-campus.glb` | Detailed campus scene with an animated camera |
+| University Street | `blender/scenes/university-street.blend` | `models/glb/university-street.glb` | Upper and lower levels, escalators, and camera animation |
+
+The Blender scenes are the editable source assets. GLB files are provided for exchange and web viewing; some Blender-specific materials, modifiers, and animation behavior may not transfer exactly. Model coordinates and building identifiers are documented under `metadata/`.
+
+## Download and Open
+
+The large `.blend` and `.glb` files are tracked with **Git LFS**. Install Git and Git LFS, then clone the repository:
+
+```sh
+git lfs install
+git clone https://github.com/knowzou/HKU-3D-MAP-MainCampus.git
+cd HKU-3D-MAP-MainCampus
+git lfs pull
+```
+
+Open a `.blend` file in Blender 5.3 or later. Image textures used by the delivered Blender scenes are packed into the project files.
+
+### Model download size
+
+The current release contains six model files managed by Git LFS, with a combined file size of **1,170.5 MiB (approximately 1.14 GiB / 1.17 GB)**. This is the aggregate size of all three Blender scenes and all three GLB models; it excludes documentation and preview images. The earlier 818 MiB estimate described the asset set before the standalone University Street GLB was exported. Actual transfer and local storage depend on which assets are fetched and the local Git LFS settings.
+
+## Render a Video with Blender
+
+Open a scene and review its resolution, frame rate, frame range, and output location in **Output Properties**. Choose **Render → Render Animation** to render the animation. You can also render from a terminal:
 
 ```sh
 blender -b blender/scenes/hku-main-campus.blend -a
 ```
 
-输出位置、编码器、分辨率与帧范围由场景中的输出设置决定。若要编码为 MP4，可使用 FFmpeg；请先确认本机已安装。不同 Blender、显卡和渲染设备的结果会有差异。项目提供可编辑场景和镜头动画，不承诺逐像素或字节级复现历史成片。
+The scene’s output settings determine the render configuration. Use FFmpeg separately if you want to encode rendered frames as MP4. Results can vary with Blender version, render engine, hardware, and settings. The project provides editable scenes and camera animation; it does not guarantee a byte-for-byte or pixel-identical recreation of previously rendered videos.
 
-## 用 GPT 继续建模或做网页
+## Create a Web Viewer
 
-把所需 `.blend` 或 `.glb` 提供给具有本地文件访问和代码执行能力的 GPT，并要求它先读取 `metadata/buildings.csv`、`metadata/anchors.json` 和 `metadata/coordinate-system.md`。建议先复制一份场景再修改，保留原始文件。
-
-可直接使用的提示词：
-
-> 请先检查这个 Blender 场景的对象、材质、坐标和相机。根据我提供的、允许用于本项目的参考照片，只修改地图编号为 31 的大学街附近建筑。先另存为新文件，再写 Blender Python 脚本完成修改，并输出一张预览图。不要改动其他楼宇或覆盖原文件；把使用的参考来源记录到新的 provenance 文件中。
-
-制作网页时，可将 `models/glb/` 中的 GLB 交给 GPT，让它生成 Three.js、Babylon.js 等查看器。Blender 用来建模和导出 GLB；HTML 查看器由网页代码加载 GLB。仓库的 `viewer/index.html` 提供一个可直接运行的基础查看器。要在本地查看网页，可在仓库根目录运行：
+The repository includes a starter Three.js viewer at `viewer/index.html`. From the repository root, start a local web server:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-随后浏览器访问 `http://localhost:8000/viewer/`。网页需要联网加载 Three.js；若要离线运行，需要下载并随项目提供对应网页依赖。
+Then open <http://localhost:8000/viewer/> in a browser. The starter viewer loads the GLB files as separate assets and uses Three.js from a CDN, so an internet connection is required. For an offline viewer, vendor the required web dependencies and preserve their license notices. Blender creates and exports the GLB; HTML visualization is implemented by web code that loads the GLB.
 
-## 项目内容
+## Continue the Project with GPT-6.3
 
-- `blender/scenes/`：三份可编辑 Blender 场景。
-- `models/glb/`：轻量底模、完整校园和大学街的 GLB 交换模型。
-- `metadata/`：楼宇编号、地理坐标、锚点和来源说明。
-- `references/sources.csv`：逐项参考照片的来源与许可元数据；**没有照片文件**。
-- `previews/`：大学街交互场景预览图。
-- `releases/SHA256SUMS.txt`：发布资产校验值。
-- `LICENSE-CODE.txt`、`LICENSE-MODEL.md`、`NOTICE.md` 和 `ASSET-LICENSES.csv`：代码、模型及上游来源说明。
+For AI-assisted modeling, video rendering, or viewer development, use **GPT-6.3 with local file access and terminal/Blender access**. Give it this repository as its working directory and ask it to inspect the project documentation and asset structure before editing. A GPT model without access to your local files and applications cannot open or modify the Blender scenes directly.
 
-大模型使用 Git LFS。首版现有资产约 818 MiB；补齐大学街 GLB 后约 1.16 GiB，具体以仓库当前版本和 LFS 下载量为准。
+The prompt below is a starting point. Replace the requested area or output with your goal, and provide any additional reference images you are entitled to use.
 
-## 许可与致谢
+```text
+You are working locally in the repository “HKU 3D Map — Main Campus”. You have access to the repository files, terminal, and Blender. Use GPT-6.3-level reasoning and inspect the actual files before making changes.
 
-模型由原创补建几何、香港政府公开空间数据及第三方材质等共同构成。复用含 CSDI 数据的模型时，请保留 [CSDI 来源及使用条款](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) 的署名链接。请先读 `LICENSE-MODEL.md`、`NOTICE.md` 和 `ASSET-LICENSES.csv`。不能将这些文件理解为对底层地图数据或第三方组件重新授权。参考照片仅列来源，不随仓库再分发。
+First read:
+- README.md
+- LICENSE-MODEL.md, NOTICE.md, and ASSET-LICENSES.csv
+- metadata/coordinate-system.md
+- metadata/buildings.csv and metadata/anchors.json
+- metadata/provenance/final-model-notes.md
 
-项目为独立社区模型，不代表香港大学或香港特区政府，也不构成测绘成果。精度、覆盖范围及已知限制见 `metadata/provenance/final-model-notes.md`。
+Then:
+1. Identify the Blender version, scene contents, object naming, materials, packed textures, cameras, animation, render settings, and relevant building IDs. Verify these from the files; do not infer missing details.
+2. Work on a copy of the selected scene. Never overwrite the original .blend or GLB files. Keep generated scripts, logs, and renders in a separate local working/output folder.
+3. [Describe the building, route, visual refinement, video, or web viewer you want.] Use only reference images or datasets that I provide or that have terms permitting the intended use. Record source URLs, access dates, rights notes, and what each source supports. Do not copy reference photos into the public asset package unless redistribution is allowed.
+4. For Blender changes, write a repeatable Blender Python script, run it with the installed Blender version, save a new .blend file, and render preview frames before producing a full video. For a web viewer, load the appropriate GLB as a separate asset; do not embed the large model inside a single HTML file.
+5. Compare previews against the supplied reference material and the existing scene. Correct visible issues before final rendering. Do not claim survey accuracy or visual details that the evidence does not establish.
+6. At the end, report the files created, commands and software versions used, render settings, checks performed, remaining limitations, and any source or license questions. Preserve the CSDI and third-party attribution requirements in NOTICE.md.
+```
 
-## 参与补建
+## Repository Structure
 
-欢迎按 `CONTRIBUTING.md` 提交局部改进。请提供修改范围、来源和许可，避免上传未获再分发授权的照片、地图切片或第三方文件。
+- `blender/scenes/` — editable Blender scenes.
+- `blender/scripts/` — helper scripts, including a University Street GLB export script.
+- `models/glb/` — GLB exchange and web-viewing models.
+- `metadata/` — building IDs, anchors, coordinates, and model provenance.
+- `references/sources.csv` — source and rights metadata for research photographs; the image files themselves are not included.
+- `previews/` — rendered screenshots for this README.
+- `releases/SHA256SUMS.txt` — SHA-256 checksums for the six model files.
+- `LICENSE-CODE.txt`, `LICENSE-MODEL.md`, `NOTICE.md`, and `ASSET-LICENSES.csv` — code, model, and upstream source notices.
+- `CONTRIBUTING.md` — guidance for proposed improvements.
+
+## Licensing and Attribution
+
+The scenes combine original project geometry with Hong Kong Government spatial data and third-party materials. Before reusing or redistributing any asset, read `LICENSE-MODEL.md`, `NOTICE.md`, and `ASSET-LICENSES.csv`. Preserve the [CSDI source attribution and terms](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) when redistributing models that include CSDI data. The project’s license does not relicense underlying government data or third-party materials. Photograph metadata is provided for provenance only and grants no rights to the photographs.
+
+This is an independent community project. It is not affiliated with or endorsed by The University of Hong Kong or the Government of the Hong Kong Special Administrative Region, and it is not a surveying product. See `metadata/provenance/final-model-notes.md` for model scope and known limitations.
+
+## Contributing
+
+Improvements to geometry, labels, coordinates, materials, and documentation are welcome. Follow `CONTRIBUTING.md`; include the affected area, supporting sources, and applicable rights information with each contribution.

@@ -52,6 +52,8 @@
 !/references/sources.csv
 /previews/*
 !/previews/gallery.jpg
+!/previews/main-campus.jpg
+!/previews/university-street.jpg
 /releases/*
 !/releases/SHA256SUMS.txt
 /viewer/*
