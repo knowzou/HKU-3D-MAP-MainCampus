@@ -6,7 +6,7 @@ The campus model uses Hong Kong Government Lands Department / Common Spatial Dat
 
 Suggested attribution when redistributing a model that includes this source:
 
-> Contains or is derived from data from the Common Spatial Data Infrastructure (CSDI) Portal, including 3D spatial data provided by the Lands Department, Government of the Hong Kong Special Administrative Region. Further model geometry and edits by HKU 3D Map contributors. Source: [CSDI Portal](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) (subject to the [CSDI Terms and Conditions of Use](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC)). No endorsement by the Government of the Hong Kong Special Administrative Region is implied.
+> Contains or is derived from data from the Common Spatial Data Infrastructure (CSDI) Portal, including 3D spatial data provided by the Lands Department, Government of the Hong Kong Special Administrative Region. Further model geometry and edits by Difan Zou and HKU 3D Map contributors. Source: [CSDI Portal](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) (subject to the [CSDI Terms and Conditions of Use](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC)). No endorsement by the Government of the Hong Kong Special Administrative Region is implied.
 
 The CSDI terms permit free distribution and reproduction for commercial and non-commercial purposes subject to their conditions, including clear source attribution and acknowledgement of government and relevant organizations’ intellectual property. Preserve the linked CSDI attribution when redistributing these assets, and review the current conditions before reuse. Follow the applicable source terms and notices:
 

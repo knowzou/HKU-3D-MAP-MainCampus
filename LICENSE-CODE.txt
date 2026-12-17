@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 HKU 3D Map contributors
+Copyright (c) 2026 Difan Zou and HKU 3D Map contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of the original scripts and documentation explicitly identified as project

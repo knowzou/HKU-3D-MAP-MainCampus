@@ -2,7 +2,13 @@
   <h1>HKU 3D Map · Main Campus</h1>
   <p><strong>An editable 3D reconstruction of The University of Hong Kong’s Main Campus</strong></p>
   <p>Blender source scenes · GLB models · Open for community refinement</p>
-  <p><strong>Author:</strong> Difan Zou</p>
+  <p><strong>Created by <a href="https://github.com/knowzou">Difan Zou</a></strong></p>
+  <p>
+    <a href="https://www.blender.org/"><img alt="Blender 5.3+" src="https://img.shields.io/badge/Blender-5.3%2B-EA7600?logo=blender&logoColor=white"></a>
+    <img alt="3D assets" src="https://img.shields.io/badge/Assets-BLEND%20%2B%20GLB-245B4A">
+    <img alt="Large files managed with Git LFS" src="https://img.shields.io/badge/Large%20files-Git%20LFS-4B6B88?logo=gitlfs&logoColor=white">
+    <a href="LICENSE-MODEL.md"><img alt="Model terms" src="https://img.shields.io/badge/Model%20terms-mixed%20sources-8064A2"></a>
+  </p>
 </div>
 
 <p align="center">
@@ -10,22 +16,28 @@
   <a href="#get-started">Get started</a> ·
   <a href="#scenes-and-models">Scenes and models</a> ·
   <a href="#refine-with-gpt-63">Refine with GPT-6.3</a> ·
-  <a href="#licensing-and-attribution">Licensing</a>
+  <a href="#credit-and-citation">Credit and citation</a>
 </p>
 
 ## Visual Tour
 
 ### Main campus panorama
 
-Aerial view of the campus layout, terrain, building clusters, and connecting routes.
+Rendered directly from `blender/scenes/hku-main-campus.blend` (animation frame 1), showing the campus in its wider terrain context.
 
 ![Aerial panorama of the HKU Main Campus 3D reconstruction](previews/campus-panorama.jpg)
 
-### Buildings and routes
+### Main campus · architectural detail
 
-A closer look at the Centennial Campus context, Main Building, Main Library, University Street, Haking Wong Building, Simon K. Y. Lee Hall, Run Run Shaw Building, and the University Street escalators and promenade.
+Rendered directly from `blender/scenes/hku-main-campus.blend` (animation frame 700), with the University Street terraces, elevated walkways, and surrounding building façades in view.
 
-![Nine detail views of HKU Main Campus buildings and University Street](previews/campus-details-3x3.jpg)
+![Detailed oblique view of HKU Main Campus buildings and elevated walkways](previews/main-campus.jpg)
+
+### University Street · escalator and promenade
+
+A street-level view of the covered escalators and glazed canopy along University Street.
+
+![Close view from the University Street escalator](previews/university-street.jpg)
 
 ## Project at a Glance
 
@@ -119,7 +131,25 @@ viewer/                Starter Three.js viewer
 releases/              SHA-256 checksums for the six model files
 ```
 
-## Licensing and Attribution
+## Credit and Citation
+
+**Please credit the creator when you reuse or adapt the project’s model assets.** Original geometry and edits are offered under CC BY 4.0 only to the extent the project authors control those rights. That license requires attribution, a link to the license, and an indication of changes. The scenes also contain separately governed source material, so retain the relevant notices and follow each upstream source’s terms.
+
+Suggested credit for a render, presentation, or adapted model:
+
+> HKU 3D Map — Main Campus by Difan Zou, https://github.com/knowzou/HKU-3D-MAP-MainCampus. Original project contributions licensed under CC BY 4.0 where applicable. Changes: [describe changes]. Third-party data and materials remain subject to their own terms; see NOTICE.md.
+
+For academic or technical work, cite the repository:
+
+```bibtex
+@software{zou_hku_3d_map_main_campus,
+  author  = {Difan Zou},
+  title   = {HKU 3D Map — Main Campus},
+  url     = {https://github.com/knowzou/HKU-3D-MAP-MainCampus},
+  version = {1.0.0},
+  date    = {2026-12-16}
+}
+```
 
 The scenes combine original project geometry with Hong Kong Government spatial data and third-party materials. Before reusing or redistributing assets, read [`LICENSE-MODEL.md`](LICENSE-MODEL.md), [`NOTICE.md`](NOTICE.md), and [`ASSET-LICENSES.csv`](ASSET-LICENSES.csv). Preserve the [CSDI source attribution and terms](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) when redistributing models that include CSDI data. This project’s license does not relicense underlying government data or third-party materials. Photograph metadata records provenance only; it does not grant rights to the photographs.
 

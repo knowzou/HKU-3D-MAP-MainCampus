@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: "If you use these models, please cite this project and retain the source notices."
+message: "If you use or adapt these models, please credit Difan Zou, cite this project, indicate your changes, and retain all applicable source notices."
 title: "HKU 3D Map — Main Campus"
 authors:
-  - name: "HKU 3D Map contributors"
+  - family-names: "Zou"
+    given-names: "Difan"
 version: "1.0.0"
 date-released: 2026-12-16
 repository-code: "https://github.com/knowzou/HKU-3D-MAP-MainCampus"
